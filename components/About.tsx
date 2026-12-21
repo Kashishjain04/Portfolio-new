@@ -1,35 +1,29 @@
-import React from "react";
-import { motion } from "framer-motion";
-import SectionParent from "./SectionParent";
-import type { PageInfo } from "../typings";
-import { urlFor } from "../sanity";
+import { about } from "@/data/content";
+import Section from "./Section";
 
-type Props = {
-	pageInfo: PageInfo
-};
-
-const About = ({pageInfo}: Props) => {
-	return (
-		<SectionParent>
-			<h3 className="sectionHead">About</h3>
-			<motion.img
-				initial={{ x: -200, opacity: 0 }}
-				whileInView={{ x: 0, opacity: 1 }}
-				transition={{ duration: 1.2 }}
-				viewport={{ once: true }}
-				className="-mb-14 md:mb-0 flex-shrink-0 w-56 h-56 rounded-full object-cover md:rounded-lg md:w-64 md:h-96 x:w-[500px] x:h-[600px]"
-				src={urlFor(pageInfo?.profilePic).url()}
-				alt="about-image"
-			/>
-
-			<div className="space-y-10 px-0 md:px-10">
-				<h4 className="text-4xl font-semibold">Little bit about me</h4>
-				<p className="text-base">
-					{pageInfo?.about}
-				</p>
-			</div>
-      </SectionParent>
-	);
-};
-
-export default About;
+export default function About() {
+  return (
+    <Section id="about" title="Backend first, full stack when it helps">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="space-y-5 text-[17px] leading-relaxed">
+          {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          {about.outside && <p className="text-muted">{about.outside}</p>}
+        </div>
+        <aside aria-labelledby="now-title" className="self-start rounded-2xl border border-line bg-panel p-6">
+          <h3 id="now-title" className="flex items-center gap-2 font-display text-[20px] font-medium">
+            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
+            </span>
+            What I&apos;m working on now
+          </h3>
+          <ul className="mt-4 space-y-3 text-[16px] text-muted">
+            {about.now.map((n) => (
+              <li key={n} className="flex gap-3"><span className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden="true" />{n}</li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </Section>
+  );
+}

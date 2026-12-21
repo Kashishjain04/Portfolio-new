@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --ink: 11 11 16;
+  --muted: 82 86 94;
+  --line: 226 230 228;
+  --mist: 234 250 242;
+  --panel: 247 249 248;
+  --accent: 0 168 98;
+  --on-accent: 255 255 255;
+  color-scheme: light;
+}
+.dark {
+  --bg: 7 19 13;
+  --ink: 232 243 236;
+  --muted: 150 170 160;
+  --line: 31 52 41;
+  --mist: 13 36 25;
+  --panel: 11 28 19;
+  --accent: 31 211 138;
+  --on-accent: 4 20 12;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: rgb(var(--accent) / 0.25); }
+
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+
+.term-type { display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; width: calc(var(--n) * 1ch); animation: typing 1.2s steps(var(--n)) 0.3s both; }
+.term-line { opacity: 0; animation: show 0.25s ease forwards; }
+.term-cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: #1fd38a; }
+.term-cursor.term-line { animation: show 0.25s ease forwards, blink 1s steps(1) infinite; }
+@keyframes typing { from { width: 0; } }
+@keyframes show { to { opacity: 1; } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .term-type, .term-line, .term-cursor.term-line { animation: none; opacity: 1; width: auto; }
+}
